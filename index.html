@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | E-commerce product page</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 30px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.164);
+      }
+      .options {
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+        justify-content: center;
+        align-items: center;
+      }
+      .option:hover {
+        color: rgb(0, 0, 0);
+        border-bottom: 2px solid hsl(26, 100%, 55%);
+
+        height: 30px;
+      }
+      .option {
+        color: rgba(0, 0, 0, 0.391);
+        box-sizing: border-box;
+      }
+
+      .head-right {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .container {
+        margin-left: 100px;
+        margin-right: 100px;
+        position: relative;
+        height: 700px;
+        width: 1200px;
+      }
+      .main {
+        display: flex;
+        flex-direction: row;
+        gap: 100px;
+        margin-left: 70px;
+        margin-top: 70px;
+      }
+      .main-1 {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .main-1 img {
+        width: 500px;
+        border-radius: 12px;
+      }
+      .thumbnall img {
+        width: 100px;
+        box-sizing: border-box;
+      }
+      .thumbnall img:hover {
+        border: 3px solid hsl(26, 100%, 55%);
+        width: 100px;
+        opacity: 50%;
+      }
+      .main-2 {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        width: 500px;
+        gap: 40px;
+      }
+      .main-2 h1,
+      .main-2 p,
+      .main-2 span {
+        margin: 0;
+      }
+      .span {
+        color: rgba(0, 0, 0, 0.542);
+        font-weight: 700;
+      }
+      .plusminus {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background-color: hsla(210, 32%, 90%, 0.53);
+        width: 130px;
+        height: 42px;
+        padding-left: 10px;
+        padding-right: 10px;
+        border-radius: 12px;
+      }
+      .plusminus img:hover {
+        opacity: 50%;
+      }
+      button {
+        background-color: hsl(26, 100%, 55%);
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        border-radius: 12px;
+        gap: 10px;
+        width: 300px;
+        font-size: 16px;
+        height: 40px;
+      }
+      button:hover {
+        background-color: hsla(26, 100%, 55%, 0.694);
+      }
+      .text p,
+      .text h2,
+      .text span {
+        margin: 0%;
+      }
+      .active {
+        position: absolute;
+        z-index: 999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100dvh;
+        background-color: rgba(0, 0, 0, 0.639);
+        width: 1500px;
+        padding-top: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+      }
+      .active img {
+        border-radius: 12px;
+      }
+      body {
+        overflow-y: hidden;
+        overflow-x: hidden;
+      }
+      .icons img {
+        background-color: hsl(0, 0%, 100%);
+        border-radius: 50%;
+        height: 20px;
+        width: 19px;
+        padding: 20px;
+      }
+      .icons img:hover {
+        background-color: hsl(26, 100%, 55%);
+      }
+
+      .icons {
+        position: absolute;
+        display: flex;
+        flex-direction: row;
+        gap: 450px;
+        transform: translatey(-50px);
+      }
+      .close {
+        position: absolute;
+        transform: translateX(230px);
+        margin-bottom: 580px;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="active hidden">
+      <img
+        style="width: 500px; border-radius: 12px"
+        src="images/image-product-1.jpg"
+        alt=""
+      />
+      <div
+        class="thumbnall"
+        style="display: flex; flex-direction: row; gap: 33px"
+      >
+        <img class="im-1" src="images/image-product-1-thumbnail.jpg" alt="" />
+        <img class="im-2" src="images/image-product-2-thumbnail.jpg" alt="" />
+        <img class="im-3" src="images/image-product-3-thumbnail.jpg" alt="" />
+        <img class="im-4" src="images/image-product-4-thumbnail.jpg" alt="" />
+      </div>
+      <div class="icons">
+        <img src="images/icon-previous.svg" alt="" />
+        <img src="images/icon-next.svg" alt="" />
+      </div>
+      <img class="close" src="images/icon-close.svg" alt="" />
+    </div>
+    <div class="container">
+      <header>
+        <div
+          style="
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 70px;
+          "
+        >
+          <img
+            style="width: 150px; height: 20px"
+            src="images/logo.svg"
+            alt=""
+          />
+          <div class="options">
+            <p class="option">Collections</p>
+            <p class="option">Men</p>
+            <p class="option">Women</p>
+            <p class="option">About</p>
+            <p class="option">Contact</p>
+          </div>
+        </div>
+        <div class="head-right">
+          <img src="images/icon-cart.svg" alt="" />
+          <img width="50px" src="images/image-avatar.png" alt="" />
+        </div>
+      </header>
+
+      <div class="main">
+        <div class="main-1">
+          <img class="bigim" src="images/image-product-1.jpg" alt="" />
+          <div
+            class="thumbnall"
+            style="display: flex; flex-direction: row; gap: 33px"
+          >
+            <img
+              class="im1"
+              src="images/image-product-1-thumbnail.jpg"
+              alt=""
+            />
+            <img
+              class="im2"
+              src="images/image-product-2-thumbnail.jpg"
+              alt=""
+            />
+            <img
+              class="im3"
+              src="images/image-product-3-thumbnail.jpg"
+              alt=""
+            />
+            <img
+              class="im4"
+              src="images/image-product-4-thumbnail.jpg"
+              alt=""
+            />
+          </div>
+        </div>
+        <div class="main-2">
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+              justify-content: center;
+              align-items: start;
+            "
+          >
+            <span class="span">SNEAKER COMPANY</span>
+            <h1 style="font-size: 50px">Fall Limited Edition Sneakers</h1>
+          </div>
+          <p style="color: rgba(0, 0, 0, 0.573); font-size: 20px">
+            These low-profile sneakers are your perfect casual wear companion.
+            Featuring a durable rubber outer sole, they’ll withstand everything
+            the weather can offer.
+          </p>
+          <div
+            class="text"
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              justify-content: center;
+              align-items: start;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <h2><b>$125.00</b></h2>
+              <p
+                style="
+                  background-color: black;
+                  color: white;
+                  padding: 5px;
+                  padding-right: 10px;
+                  padding-left: 10px;
+                  border-radius: 8px;
+                "
+              >
+                50%
+              </p>
+            </div>
+            <p style="text-decoration: line-through">$250.00</p>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              gap: 20px;
+              justify-content: center;
+              align-items: center;
+            "
+          >
+            <div class="plusminus">
+              <img
+                style="width: 15px; height: 7px"
+                src="images/icon-minus.svg"
+                alt=""
+                class="minus"
+              />
+              <p class="numberres">0</p>
+              <img
+                style="width: 15px; height: 14px"
+                src="images/icon-plus.svg"
+                alt=""
+                class="plus"
+              />
+            </div>
+            <button>
+              <img src="images/icon-cart.svg" alt="" />
+              <p>Add to cart</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // 1
+      let im1 = document.querySelector(".im1");
+      let im2 = document.querySelector(".im2");
+      let im3 = document.querySelector(".im3");
+      let im4 = document.querySelector(".im4");
+      let bigim = document.querySelector(".bigim");
+      let result = im1.addEventListener("click", function () {
+        bigim.setAttribute("src", "images/image-product-1.jpg");
+      });
+      let result2 = im2.addEventListener("click", function () {
+        bigim.setAttribute("src", "images/image-product-2.jpg");
+      });
+      let result3 = im3.addEventListener("click", function () {
+        bigim.setAttribute("src", "images/image-product-3.jpg");
+      });
+      let result4 = im4.addEventListener("click", function () {
+        bigim.setAttribute("src", "images/image-product-4.jpg");
+      });
+
+      //2
+      let minus = document.querySelector(".minus");
+      let plus = document.querySelector(".plus");
+      let numberResult = document.querySelector(".numberres");
+      let counter = 0;
+
+      minus.addEventListener("click", function () {
+        if (counter > 0) {
+          counter--;
+          numberResult.textContent = counter;
+        }
+      });
+
+      plus.addEventListener("click", function () {
+        counter++;
+        numberResult.textContent = counter;
+      });
+
+      // 2
+      let active = document.querySelector(".active");
+      let close = document.querySelector(".close");
+
+      bigim.addEventListener("click", function () {
+        active.classList.remove("hidden");
+      });
+
+      close.addEventListener("click", function () {
+        active.classList.add("hidden");
+      });
+    </script>
+  </body>
+</html>
